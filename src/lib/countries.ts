@@ -1,11 +1,10 @@
 export interface Country {
   name: string;
   code: string; // ISO 3166-1 alpha-2
-  adzunaCode: string; // Adzuna country code (same as ISO for supported ones)
+  adzunaCode: string;
   flag: string;
 }
 
-// Adzuna-supported countries + common additions
 export const COUNTRIES: Country[] = [
   { name: "Ireland", code: "IE", adzunaCode: "ie", flag: "🇮🇪" },
   { name: "United Kingdom", code: "GB", adzunaCode: "gb", flag: "🇬🇧" },
@@ -25,11 +24,37 @@ export const COUNTRIES: Country[] = [
   { name: "Italy", code: "IT", adzunaCode: "it", flag: "🇮🇹" },
   { name: "Mexico", code: "MX", adzunaCode: "mx", flag: "🇲🇽" },
   { name: "South Africa", code: "ZA", adzunaCode: "za", flag: "🇿🇦" },
-  { name: "Nepal", code: "NP", adzunaCode: "gb", flag: "🇳🇵" }, // fallback to gb
-  { name: "Spain", code: "ES", adzunaCode: "gb", flag: "🇪🇸" }, // fallback to gb
-  { name: "Portugal", code: "PT", adzunaCode: "gb", flag: "🇵🇹" }, // fallback to gb
-  { name: "UAE", code: "AE", adzunaCode: "gb", flag: "🇦🇪" }, // fallback to gb
+  { name: "Nepal", code: "NP", adzunaCode: "gb", flag: "🇳🇵" },
+  { name: "Spain", code: "ES", adzunaCode: "gb", flag: "🇪🇸" },
+  { name: "Portugal", code: "PT", adzunaCode: "gb", flag: "🇵🇹" },
+  { name: "UAE", code: "AE", adzunaCode: "gb", flag: "🇦🇪" },
 ];
+
+// Major cities per country — used in onboarding & settings city picker
+export const CITIES_BY_COUNTRY: Record<string, string[]> = {
+  IE: ["Dublin", "Cork", "Limerick", "Galway", "Waterford", "Kilkenny", "Sligo", "Drogheda", "Dundalk", "Athlone"],
+  GB: ["London", "Manchester", "Birmingham", "Edinburgh", "Glasgow", "Leeds", "Bristol", "Liverpool", "Newcastle", "Sheffield", "Cambridge", "Oxford"],
+  US: ["New York", "San Francisco", "Los Angeles", "Chicago", "Austin", "Seattle", "Boston", "Denver", "Atlanta", "Miami", "Washington DC", "Dallas"],
+  AU: ["Sydney", "Melbourne", "Brisbane", "Perth", "Adelaide", "Canberra", "Gold Coast", "Hobart"],
+  CA: ["Toronto", "Vancouver", "Montreal", "Calgary", "Ottawa", "Edmonton", "Winnipeg", "Quebec City"],
+  DE: ["Berlin", "Munich", "Hamburg", "Frankfurt", "Cologne", "Stuttgart", "Düsseldorf", "Leipzig"],
+  FR: ["Paris", "Lyon", "Marseille", "Toulouse", "Nice", "Nantes", "Bordeaux", "Lille"],
+  NL: ["Amsterdam", "Rotterdam", "The Hague", "Utrecht", "Eindhoven", "Groningen", "Tilburg"],
+  IN: ["Bangalore", "Mumbai", "Delhi", "Hyderabad", "Chennai", "Pune", "Kolkata", "Ahmedabad"],
+  SG: ["Singapore"],
+  NZ: ["Auckland", "Wellington", "Christchurch", "Hamilton", "Dunedin", "Tauranga"],
+  BR: ["São Paulo", "Rio de Janeiro", "Brasília", "Curitiba", "Porto Alegre", "Belo Horizonte"],
+  PL: ["Warsaw", "Kraków", "Wrocław", "Poznań", "Gdańsk", "Łódź"],
+  BE: ["Brussels", "Antwerp", "Ghent", "Bruges", "Liège", "Leuven"],
+  AT: ["Vienna", "Graz", "Linz", "Salzburg", "Innsbruck"],
+  IT: ["Milan", "Rome", "Turin", "Naples", "Florence", "Bologna", "Venice"],
+  MX: ["Mexico City", "Guadalajara", "Monterrey", "Tijuana", "Puebla", "Cancún"],
+  ZA: ["Johannesburg", "Cape Town", "Durban", "Pretoria", "Port Elizabeth"],
+  NP: ["Kathmandu", "Pokhara", "Lalitpur", "Bhaktapur", "Biratnagar"],
+  ES: ["Madrid", "Barcelona", "Valencia", "Seville", "Bilbao", "Málaga"],
+  PT: ["Lisbon", "Porto", "Braga", "Coimbra", "Funchal", "Faro"],
+  AE: ["Dubai", "Abu Dhabi", "Sharjah", "Ajman", "Ras Al Khaimah"],
+};
 
 export const INDUSTRIES = [
   "Technology & Software",

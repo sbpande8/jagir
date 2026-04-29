@@ -1,26 +1,5 @@
 export * from "./database";
-
-// Adzuna job shape (relevant fields from API response)
-export interface AdzunaJob {
-  id: string;
-  title: string;
-  description: string;
-  company: { display_name: string };
-  location: { display_name: string; area: string[] };
-  salary_min?: number;
-  salary_max?: number;
-  salary_is_predicted?: string;
-  contract_time?: string;
-  contract_type?: string;
-  redirect_url: string;
-  created: string;
-  category: { label: string; tag: string };
-}
-
-export interface AdzunaSearchResponse {
-  results: AdzunaJob[];
-  count: number;
-}
+export type { JSearchJob } from "@/lib/jsearch";
 
 // News article shape
 export interface NewsArticle {
